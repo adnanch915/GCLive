@@ -376,6 +376,93 @@
 
   /* ---------- final: profile photo, test mode ---------- */
   .p-av.photo{background-size:cover;background-position:center;color:transparent}
+
+  /* ---------- final v2: chhota nav, LIVE chhota, sheeshe jaisa glass ---------- */
+  nav{margin:0 14px 8px;padding:5px 8px;border-radius:24px}
+  nav button{height:42px;padding:0 13px;gap:6px;font-size:12.5px}
+  nav button .nico svg{width:19px;height:19px}
+  nav .nico svg{width:19px;height:19px}
+  nav .center{top:-8px}
+  nav .livebtn{width:50px;height:50px;font-size:10px;letter-spacing:.8px;border-width:3px}
+  nav .livebtn::before,nav .livebtn::after{inset:-5px}
+  nav .livebtn{background:linear-gradient(145deg,rgba(255,110,120,.95),rgba(220,38,38,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(239,68,68,.4)}
+
+  /* Glass: layered sheeshe jaisa */
+  .card,.icon,.pill,.chip,.stats3 > *,.setrow,.frow,.lrow,.tabs3,.pgrid > div,.seat .c,.bb,.room,.inp,.csheet,.ov{
+    -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  }
+  [data-theme="light"] .card,
+  [data-theme="light"] .setrow,
+  [data-theme="light"] .frow,
+  [data-theme="light"] .lrow,
+  [data-theme="light"] .p-card{
+    background:linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 60%,rgba(255,255,255,.34) 100%);
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(120,140,190,.12),0 14px 34px rgba(40,60,120,.14);
+  }
+  [data-theme="light"] .icon{
+    background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.3));
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(40,60,120,.12);
+  }
+  [data-theme="light"] .pill{
+    background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.25));
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(40,60,120,.1);
+  }
+  [data-theme="light"] nav{
+    background:linear-gradient(160deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.28) 55%,rgba(255,255,255,.45) 100%);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(120,140,190,.12),0 18px 40px rgba(40,60,120,.18);
+  }
+  [data-theme="light"] .tabs3{
+    background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.2));
+    border:1px solid rgba(255,255,255,.85);
+  }
+  [data-theme="light"] .stats3 > *{
+    background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.2));
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:inset 0 1px 0 #fff;
+  }
+  [data-theme="light"] .csheet,[data-theme="light"] .ov{
+    background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.4));
+  }
+  [data-theme="light"] .inp{
+    background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.3));
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff;
+  }
+  /* Dark mode: halka sa shine */
+  [data-theme="dark"] .card,[data-theme="dark"] nav,[data-theme="dark"] .icon,[data-theme="dark"] .pill{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.45);
+  }
+
+  /* ---------- final v3: vertical reels + gol active tab ---------- */
+  nav button.on .nico{width:42px;height:42px;border-radius:50%;background:var(--grad);box-shadow:0 6px 16px rgba(56,189,248,.4);display:flex;align-items:center;justify-content:center}
+  nav button .nico{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  nav button.on svg{stroke:#fff}
+  .feedscroll{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:28px;-webkit-overflow-scrolling:touch}
+  .feedscroll::-webkit-scrollbar{display:none}
+  .vreel{position:relative;scroll-snap-align:start;scroll-snap-stop:always;border-radius:28px;overflow:hidden;box-shadow:0 22px 44px rgba(30,41,90,.25);border:1px solid rgba(255,255,255,.25)}
+  .vreel .art{position:absolute;inset:0}
+  .vreel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,20,.1) 0%,rgba(6,10,20,0) 35%,rgba(6,10,20,.82) 100%);pointer-events:none;z-index:1}
+  .vtop{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:10px;z-index:2}
+  .vtop .av{border:2px solid rgba(255,255,255,.55);width:42px;height:42px;cursor:pointer}
+  .vwho{color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+  .vtop .follow{margin-left:auto}
+  .vact{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:2;align-items:center}
+  .vinfo{position:absolute;left:16px;right:76px;bottom:16px;z-index:2;color:#fff}
+  .vinfo .handle{font-size:15px;font-weight:800;cursor:pointer;display:inline-block}
+  .vinfo .date{font-size:11.5px;opacity:.8;margin-top:2px}
+  .vinfo .cap{font-size:13px;line-height:1.45;margin-top:8px;opacity:.95}
+  .vinfo .chip{margin-top:10px;background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35)}
+
+  /* ---------- final v4: active tab ka highlight hamesha gol ---------- */
+  nav button{background:none!important;box-shadow:none!important}
+  nav .nico{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;flex:0 0 42px!important;aspect-ratio:1/1;border-radius:50%!important;padding:0!important;margin:0 auto;display:flex!important;align-items:center;justify-content:center;background:transparent!important}
+  nav button.on .nico{background:var(--grad)!important;box-shadow:0 6px 16px rgba(56,189,248,.4)!important}
+  nav button.on .nico svg{stroke:#fff!important}
+  nav button.on .lbl,nav button.on span:last-child{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -427,26 +514,7 @@
         </div>
         </div>
 
-      <div class="reel">
-        <div class="art"></div>
-        <div class="reel-top">
-          <div class="av" style="background:linear-gradient(135deg,#7dd3fc,#4338ca);cursor:pointer" onclick="openUser('maria_theodore')">M</div>
-          <span class="who" style="cursor:pointer" onclick="openUser('maria_theodore')">maria_theodore</span>
-          <button class="follow" id="followBtn" onclick="toggleFollow()">+ Follow</button>
-        </div>
-        <div class="actions">
-          <button class="act" id="likeBtn" onclick="toggleLike()"><span class="ic"><svg><use href="#i-heart"/></svg></span><span id="likeN">45.2k</span></button>
-          <button class="act" onclick="openComments()"><span class="ic"><svg><use href="#i-comment"/></svg></span><span id="cmtN">10.2k</span></button>
-          <button class="act" id="saveBtn" onclick="toggleSave()"><span class="ic"><svg><use href="#i-bookmark"/></svg></span><span id="saveN">18.9k</span></button>
-          <button class="act" onclick="openOv('ov-share')"><span class="ic"><svg><use href="#i-share"/></svg></span><span>Share</span></button>
-        </div>
-        <div class="reel-info">
-          <div class="handle" style="cursor:pointer" onclick="openUser('maria_theodore')">@maria_theodore</div>
-          <div class="date">12 May</div>
-          <div class="cap">Har ek reel mein ek kahani hoti hai, aur har emotion ka apna rang.</div>
-          <span class="chip">♪ Loop mode</span>
-          </div>
-      </div>
+      <div class="feedscroll" id="feedScroll"></div>
     </section>
 
     <!-- ROOMS: authentic -->
@@ -668,7 +736,7 @@
     <div class="cs-foot">
       <div class="cs-av" style="background:linear-gradient(135deg,#7dd3fc,#4338ca)">A</div>
       <input class="cs-in" id="cmInput" placeholder="Comment likhein..." autocomplete="off" maxlength="200">
-      <button class="cs-send" onclick="sendComment()" aria-label="Bhejein"><svg><use href="#i-send"/></svg></button>
+      <button class="cs-send" onclick="sendReelComment()" aria-label="Bhejein"><svg><use href="#i-send"/></svg></button>
     </div>
   </div>
 
@@ -1139,7 +1207,7 @@ function sendComment(){
   input.value = "";
   renderComments();
 }
-document.getElementById("cmInput").addEventListener("keydown", e => { if(e.key === "Enter") sendComment(); });
+document.getElementById("cmInput").addEventListener("keydown", e => { if(e.key === "Enter") sendReelComment(); });
 function escHtml(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function copyReelLink(){
   try { navigator.clipboard.writeText("cglive.app/reel/maria_theodore"); } catch(e){}
@@ -1297,6 +1365,123 @@ renderComments = function(){
 
 loadProfile();
 renderProfileInfo();
+
+/* ---------- final v3: vertical reels ---------- */
+const REELS = [
+  { name: "maria_theodore", art: "a", date: "12 May", cap: "Har ek reel mein ek kahani hoti hai, aur har emotion ka apna rang.", sound: "Loop mode", likes: 45200, saves: 18900, liked: false, saved: false, followed: false, cbase: 10000,
+    comments: [{ n: "grace_cary", t: "Ye reel bahut achhi hai!", time: "2m" }, { n: "louis_t", t: "Color combination kamaal hai", time: "11m" }] },
+  { name: "grace_cary", art: "b", date: "11 May", cap: "Light aur color ka khel, ek pal mein sab badal jaata hai.", sound: "Dreamy mix", likes: 32100, saves: 9400, liked: false, saved: false, followed: false, cbase: 4200,
+    comments: [{ n: "maria_theodore", t: "Kya mood hai!", time: "5m" }] },
+  { name: "louis_t", art: "c", date: "10 May", cap: "Solo creativity ki ek shaam, bina kisi shor ke.", sound: "Warm vibes", likes: 27600, saves: 7100, liked: false, saved: false, followed: false, cbase: 2100,
+    comments: [] },
+  { name: "sarah_p", art: "d", date: "9 May", cap: "Nature ki shaant si dhun, aur ek sundar drishya.", sound: "Calm loop", likes: 19800, saves: 5300, liked: false, saved: false, followed: false, cbase: 900,
+    comments: [{ n: "kabir_r", t: "Shandar!", time: "1h" }] }
+];
+let reelIdx = 0;
+
+function avStyleOf(name){
+  const h = hueOf(name);
+  return `background:linear-gradient(135deg,hsl(${h} 80% 65%),hsl(${(h+50)%360} 70% 45%))`;
+}
+function escHtml(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function reelHTML(r, i){
+  const cm = r.cbase + r.comments.length;
+  return `
+  <div class="vreel" data-i="${i}">
+    <div class="art ${r.art}"></div>
+    <div class="vtop">
+      <div class="av" style="${avStyleOf(r.name)}" onclick="openUser('${r.name}')">${initials(r.name)}</div>
+      <span class="vwho" onclick="openUser('${r.name}')">${r.name}</span>
+      <button class="follow ${r.followed ? "on" : ""}" onclick="reelFollow(${i})">${r.followed ? "Following" : "+ Follow"}</button>
+    </div>
+    <div class="vact">
+      <button class="act ${r.liked ? "liked" : ""}" onclick="reelLike(${i})"><span class="ic"><svg><use href="#i-heart"/></svg></span><span>${fmt(r.likes)}</span></button>
+      <button class="act" onclick="openComments(${i})"><span class="ic"><svg><use href="#i-comment"/></svg></span><span>${fmt(cm)}</span></button>
+      <button class="act ${r.saved ? "liked" : ""}" onclick="reelSave(${i})"><span class="ic"><svg><use href="#i-bookmark"/></svg></span><span>${fmt(r.saves)}</span></button>
+      <button class="act" onclick="copyReelLink('${r.name}')"><span class="ic"><svg><use href="#i-share"/></svg></span><span>Share</span></button>
+    </div>
+    <div class="vinfo">
+      <span class="handle" onclick="openUser('${r.name}')">@${r.name}</span>
+      <div class="date">${r.date}</div>
+      <div class="cap">${escHtml(r.cap)}</div>
+      <span class="chip">♪ ${r.sound}</span>
+    </div>
+  </div>`;
+}
+function sizeReels(){
+  const box = document.getElementById("feedScroll");
+  if(!box) return;
+  const h = box.clientHeight;
+  box.querySelectorAll(".vreel").forEach(el => el.style.height = h + "px");
+}
+function renderFeed(){
+  const box = document.getElementById("feedScroll");
+  if(!box) return;
+  const top = box.scrollTop;
+  box.innerHTML = REELS.map((r, i) => reelHTML(r, i)).join("");
+  sizeReels();
+  box.scrollTop = top;
+}
+function reelLike(i){
+  const r = REELS[i];
+  r.liked = !r.liked;
+  r.likes += r.liked ? 1 : -1;
+  renderFeed();
+}
+function reelSave(i){
+  const r = REELS[i];
+  r.saved = !r.saved;
+  r.saves += r.saved ? 1 : -1;
+  renderFeed();
+  toast(r.saved ? "Save ho gaya" : "Save hata diya");
+}
+function reelFollow(i){
+  const r = REELS[i];
+  r.followed = !r.followed;
+  renderFeed();
+  toast(r.followed ? "Follow kiya" : "Unfollow kiya");
+}
+function copyReelLink(name){
+  try { navigator.clipboard.writeText("cglive.app/reel/" + name); } catch(e){}
+  toast("Link copy ho gaya");
+}
+
+/* Comments: har reel ka apna */
+function openComments(i){
+  reelIdx = i;
+  renderReelComments();
+  document.getElementById("cm-scrim").classList.add("on");
+  document.getElementById("cm-sheet").classList.add("on");
+}
+function renderReelComments(){
+  const r = REELS[reelIdx];
+  document.getElementById("cmCount").textContent = (r.cbase + r.comments.length) + " comments";
+  const list = document.getElementById("cmList");
+  if(!r.comments.length){
+    list.innerHTML = `<div class="cs-empty">Abhi koi comment nahi hai. Pehla comment aap likhein.</div>`;
+    return;
+  }
+  list.innerHTML = r.comments.map(c => `
+    <div class="cm ${c.me ? "me" : ""}" ${c.me ? "" : `style="cursor:pointer" onclick="openUser('${c.n}')"`}>
+      <div class="av" style="${avStyleOf(c.n)}">${initials(c.n)}</div>
+      <div class="body">
+        <div class="nm">${escHtml(c.n)}<span>${c.time}</span></div>
+        <div class="tx">${escHtml(c.t)}</div>
+      </div>
+    </div>`).join("");
+  list.scrollTop = list.scrollHeight;
+}
+function sendReelComment(){
+  const input = document.getElementById("cmInput");
+  const text = input.value.trim();
+  if(!text) return;
+  REELS[reelIdx].comments.push({ n: PROFILE.name, t: text, time: "abhi", me: true });
+  input.value = "";
+  renderReelComments();
+  renderFeed();
+}
+renderFeed();
+window.addEventListener("resize", sizeReels);
 </script>
 </body>
 </html>
