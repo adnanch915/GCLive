@@ -5,225 +5,242 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GCLive">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a0a12">
-<title>GCLive: Play. Chat. Go Live.</title>
+<meta name="apple-mobile-web-app-title" content="CG LIVE">
+<meta name="theme-color" content="#0a0716">
+<title>CG LIVE: Play Together</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Theme tokens ---------- */
   :root{
-    --brand:#7c3aed; --brand-2:#a855f7; --accent:#c084fc;
+    --brand:#7c3aed; --brand-2:#a855f7; --accent:#c4b5fd; --gold:#facc15; --gem:#38bdf8;
     --success:#22c55e; --danger:#ef4444;
-    --radius:16px; --radius-sm:12px;
+    --radius:18px; --radius-sm:12px;
     --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   [data-theme="dark"]{
-    --bg:#0a0a12; --surface:#12121c; --card:#191926; --card-2:#202033;
-    --line:rgba(255,255,255,.08); --text:#ffffff; --muted:#9b9bb4;
-    --logo-g:#ffffff; --shadow:0 10px 30px rgba(0,0,0,.45);
+    --bg:#0a0716; --surface:#110b20; --card:#181129; --card-2:#201638;
+    --line:rgba(167,139,250,.14); --text:#ffffff; --muted:#a59ac9;
+    --shadow:0 12px 30px rgba(0,0,0,.45); --logo:#ffffff;
+    --banner:linear-gradient(120deg,#1a0b3d 0%,#3b0f8a 55%,#2a0b5c 100%);
   }
   [data-theme="light"]{
-    --bg:#f5f4fa; --surface:#ffffff; --card:#ffffff; --card-2:#f0eef8;
-    --line:rgba(20,10,40,.09); --text:#0b0b14; --muted:#6a6a80;
-    --logo-g:#0b0b14; --shadow:0 10px 30px rgba(40,20,90,.12);
+    --bg:#f4f1fb; --surface:#ffffff; --card:#ffffff; --card-2:#efeaff;
+    --line:rgba(60,30,120,.12); --text:#140c2b; --muted:#6b6490;
+    --shadow:0 10px 26px rgba(40,20,90,.12); --logo:#140c2b;
+    --banner:linear-gradient(120deg,#5b21b6 0%,#7c3aed 60%,#a855f7 100%);
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;overflow:hidden}
-  body{
-    font-family:var(--font);background:var(--bg);color:var(--text);
-    -webkit-font-smoothing:antialiased;transition:background .3s,color .3s;
-  }
-  button{font-family:inherit}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  button,input{font-family:inherit}
+  button{cursor:pointer}
   svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
   svg.i.sm{width:18px;height:18px}
+  svg.i.xs{width:14px;height:14px}
 
-  /* ---------- Loader ---------- */
-  #loader{
-    position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-    background:#0a0a12;transition:opacity .5s ease,visibility .5s;
-  }
+  /* Loader */
+  #loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#0a0716;transition:opacity .5s,visibility .5s}
   #loader.hide{opacity:0;visibility:hidden}
-  #loader .logo{width:150px;height:auto;animation:rise 1s ease both}
-  #loader .bar{width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
-  #loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width 2s ease}
-  #loader .tag{color:#9b9bb4;font-size:11px;letter-spacing:3px;text-transform:uppercase}
-  @keyframes rise{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+  .wordmark{font-weight:900;font-size:30px;letter-spacing:.5px;color:#fff;animation:rise .9s ease both}
+  .wordmark span{color:var(--brand-2);font-style:italic}
+  .loader-bar{width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+  .loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width 2s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  /* ---------- App shell ---------- */
-  #app{
-    height:100%;display:flex;flex-direction:column;opacity:0;transition:opacity .4s;
-    padding-top:env(safe-area-inset-top,0px);
-  }
+  /* App shell */
+  #app{height:100%;display:flex;flex-direction:column;opacity:0;transition:opacity .4s;padding-top:env(safe-area-inset-top,0px)}
   #app.show{opacity:1}
 
-  header.top{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);flex-shrink:0;
-  }
-  .brand{display:flex;align-items:center;gap:8px}
-  .brand svg{height:30px;width:auto}
-  .brand .word{font-weight:800;font-size:17px;letter-spacing:.3px}
-  .brand .word span{color:var(--brand-2)}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);flex-shrink:0}
+  .brand{font-weight:900;font-size:22px;letter-spacing:.3px;color:var(--logo)}
+  .brand span{color:var(--brand-2);font-style:italic}
+  .top-actions{display:flex;gap:10px}
+  .icon-btn{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--text);display:grid;place-items:center}
+  .icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--card-2)}
 
-  .top-right{display:flex;align-items:center;gap:8px}
-  .chip{
-    display:flex;align-items:center;gap:6px;height:36px;padding:0 6px 0 10px;border-radius:999px;
-    background:var(--card-2);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text);cursor:pointer;
-  }
-  .chip .add{
-    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
-  }
-  .chip .add svg{width:14px;height:14px}
-  .chip.coin .dot{color:#f5b93a}
-  .chip.gem .dot{color:#5ac8fa}
-  .icon-btn{
-    width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card-2);
-    color:var(--text);display:grid;place-items:center;cursor:pointer;
-  }
-  .icon-btn svg{width:18px;height:18px}
-
-  main{flex:1;overflow-y:auto;padding:18px 16px 110px;-webkit-overflow-scrolling:touch}
+  main{flex:1;overflow-y:auto;padding:16px 16px 110px;-webkit-overflow-scrolling:touch}
   .section{display:none}
   .section.active{display:block;animation:fade .3s ease}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  h2{font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
-  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-  .block-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
-  .block-title h3{font-size:15px;font-weight:700}
-  .block-title a{color:var(--brand-2);font-size:13px;font-weight:600;cursor:pointer}
+  h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+  .section-head h3{font-size:16px;font-weight:800}
+  .section-head a{color:var(--brand-2);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:2px}
 
-  /* ---------- Hero ---------- */
-  .hero{
-    border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;color:#fff;
-    background:linear-gradient(135deg,#1e0b4a 0%,#5b21b6 55%,#a855f7 100%);box-shadow:var(--shadow);
-  }
-  .hero::after{
-    content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,255,255,.25),transparent 70%);
-  }
-  .hero .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:8px}
-  .hero h1{font-size:24px;line-height:1.2;font-weight:800;margin-bottom:8px}
-  .hero p{font-size:13px;opacity:.85;margin-bottom:16px;max-width:85%}
+  /* Banner */
+  .banner{position:relative;border-radius:var(--radius);padding:22px 20px;min-height:150px;overflow:hidden;background:var(--banner);box-shadow:var(--shadow);color:#fff}
+  .banner h1{font-size:24px;line-height:1.15;font-weight:900;max-width:70%}
+  .banner p{margin-top:8px;font-size:13px;color:#d8ccff;font-weight:600;letter-spacing:.3px}
+  .banner .art{position:absolute;right:-6px;bottom:-8px;width:44%;opacity:.95}
+  .banner .ring{position:absolute;right:20px;top:-30px;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.12);box-shadow:0 0 40px rgba(168,85,247,.5)}
 
-  .btn{
-    border:0;border-radius:var(--radius-sm);padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .15s;
-  }
+  /* Wallet strip */
+  .wallet{display:flex;gap:10px;margin-top:14px}
+  .wallet .chip{flex:1;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px}
+  .wallet .chip small{color:var(--muted);font-weight:600;font-size:11px;display:block;margin-top:-2px}
+  .wallet .add{margin-left:auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:0}
+  .wallet .coin svg{color:var(--gold)}
+  .wallet .gem svg{color:var(--gem)}
+
+  /* Filters */
+  .filters{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:13px}
+  .filter.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.35)}
+
+  /* Favourites */
+  .fav-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .fav-row::-webkit-scrollbar{display:none}
+  .fav{flex-shrink:0;width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+  .fav .ring{width:64px;height:64px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--brand-2),var(--gem))}
+  .fav .ring div{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+  .fav span{font-size:12px;font-weight:700;color:var(--text);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84px}
+
+  /* Game grid */
+  .games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  .game{position:relative;height:150px;border-radius:var(--radius);overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:var(--shadow);cursor:pointer;border:1px solid rgba(255,255,255,.06)}
+  .game:active{transform:scale(.98)}
+  .game .art{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+  .game .art svg{width:30px;height:30px;stroke:#fff}
+  .game h4{font-size:15px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .game .play{align-self:flex-start;padding:7px 16px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:12px;box-shadow:0 4px 12px rgba(124,58,237,.5)}
+  .game .star{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.35);display:grid;place-items:center;color:var(--muted)}
+  .game .star.on{color:var(--gold)}
+  .game .star svg{width:16px;height:16px}
+  .g-ludo{background:linear-gradient(145deg,#1e3a8a,#5b21b6 55%,#b91c1c)}
+  .g-carrom{background:linear-gradient(145deg,#7c4a1d,#b5762e 60%,#3b2110)}
+  .g-chess{background:linear-gradient(145deg,#1f1f28,#3a2a0f 60%,#8a6417)}
+  .g-dice{background:linear-gradient(145deg,#1d4ed8,#6d28d9 60%,#0ea5e9)}
+  .g-snakes{background:linear-gradient(145deg,#15803d,#65a30d 60%,#a16207)}
+  .g-domino{background:linear-gradient(145deg,#1f3d2a,#3f6b3a 60%,#2d4a1f)}
+
+  /* Rooms */
+  .room-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .btn{border:0;border-radius:var(--radius-sm);padding:14px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .15s}
   .btn:active{transform:scale(.98)}
-  .btn.light{background:#fff;color:#2a0f66}
-  .btn.brand{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
-  .btn.ghost{background:var(--card-2);color:var(--text);border:1px solid var(--line)}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.4)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
   .btn.block{width:100%}
-
-  /* ---------- Tiles & lists ---------- */
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .tile{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;
-    display:flex;flex-direction:column;gap:10px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;
-  }
-  .tile:active{transform:scale(.98)}
-  .tile:hover{border-color:var(--brand-2)}
-  .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(124,58,237,.15);color:var(--accent)}
-  .tile h4{font-size:15px;font-weight:700}
-  .tile p{font-size:12px;color:var(--muted);line-height:1.4}
-
-  .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:999px;background:var(--danger);color:#fff}
-  .badge.soon{background:var(--card-2);color:var(--muted);border:1px solid var(--line)}
-  .badge.new{background:var(--brand);color:#fff}
-
-  .list{display:flex;flex-direction:column;gap:10px}
-  .row{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
-    display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);
-  }
-  .row.click{cursor:pointer}
-  .avatar{
-    width:44px;height:44px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:16px;
-  }
-  .row .info{flex:1;min-width:0}
-  .row .info b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .row .info small{color:var(--muted);font-size:12px}
-  .row .meta{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
-  .live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--danger);margin-right:5px;vertical-align:middle}
-
-  .input{
-    width:100%;padding:14px;border-radius:var(--radius-sm);border:1px solid var(--line);
-    background:var(--card-2);color:var(--text);font-size:15px;font-family:inherit;outline:none;letter-spacing:2px;text-transform:uppercase;
-  }
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .join-form{display:none;margin-top:12px;gap:10px}
+  .join-form.show{display:flex}
+  .input{flex:1;padding:13px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;outline:none;letter-spacing:2px;text-transform:uppercase}
   .input::placeholder{letter-spacing:0;text-transform:none;color:var(--muted)}
   .input:focus{border-color:var(--brand-2)}
-  .stack{display:flex;flex-direction:column;gap:12px}
+  .input-btn{padding:0 18px;border-radius:var(--radius-sm);border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800}
 
-  .code-box{
-    background:var(--card);border:1px dashed var(--brand-2);border-radius:var(--radius);padding:16px;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;
-  }
-  .code-box b{font-size:22px;letter-spacing:4px;color:var(--accent)}
+  .room-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:10px;cursor:pointer}
+  .room-thumb{width:68px;height:68px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;color:#fff}
+  .room-thumb svg{width:30px;height:30px}
+  .room-info{flex:1;min-width:0}
+  .room-info b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-info small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin-top:4px}
+  .live-pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.6px;padding:3px 8px;border-radius:999px;background:var(--danger);color:#fff}
+  .live-pill i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.3}}
+  .green{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block}
+  .join-btn{padding:9px 16px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:13px}
 
-  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  .quick button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);font-size:11px;font-weight:700}
+  .quick button svg{color:var(--accent);width:22px;height:22px}
+
+  .banner-rooms{min-height:130px}
+
+  /* Chat */
+  .thread{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:10px;cursor:pointer}
+  .avatar{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:16px;position:relative}
+  .avatar .on{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--success);border:2px solid var(--card)}
+  .thread .info{flex:1;min-width:0}
+  .thread .info b{display:block;font-size:14px;font-weight:700}
+  .thread .info small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .thread .time{font-size:11px;color:var(--muted)}
+  .chat-view{display:none;flex-direction:column;height:100%;margin:-16px -16px -110px}
+  .chat-view.show{display:flex}
+  .chat-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .bubbles{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .bubble{max-width:75%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.4}
+  .bubble.in{background:var(--card-2);align-self:flex-start;border-bottom-left-radius:4px}
+  .bubble.out{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .composer{display:flex;gap:10px;padding:12px 16px 24px;border-top:1px solid var(--line);background:var(--surface)}
+  .composer .input{letter-spacing:0;text-transform:none;border-radius:999px}
+  .composer .send{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center}
+
+  /* Profile */
+  .profile-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .profile-card .avatar{width:64px;height:64px;font-size:22px}
+  .profile-card b{font-size:17px;font-weight:800;display:block}
+  .profile-card small{color:var(--muted);font-size:12px}
+  .follow{margin-top:12px;padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+  .follow-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .follow-top b{font-size:22px;font-weight:900}
+  .follow-top small{color:var(--muted);font-size:12px}
+  .progress{height:8px;border-radius:8px;background:var(--card-2);overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--gem));transition:width .6s}
+  .follow p{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-  .stat b{display:block;font-size:18px;font-weight:800}
+  .stat b{display:block;font-size:18px;font-weight:900}
   .stat small{color:var(--muted);font-size:11px}
+  .setting{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;cursor:pointer;color:var(--text)}
+  .setting .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card-2);color:var(--accent)}
+  .setting b{flex:1;font-size:14px;font-weight:700;text-align:left}
+  .setting .chev{color:var(--muted)}
 
-  .profile-head{display:flex;align-items:center;gap:14px}
-  .profile-head .avatar{width:64px;height:64px;font-size:22px}
+  /* Room view (full screen overlay) */
+  .overlay{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+  .overlay.show{display:flex;animation:fade .25s ease}
+  .ov-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .ov-head h3{font-size:17px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ov-body{flex:1;overflow-y:auto;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--text);display:grid;place-items:center}
+  .room-hero{border-radius:var(--radius);padding:20px;color:#fff;position:relative;overflow:hidden;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end}
+  .room-hero h2{font-size:22px;font-weight:900;color:#fff}
+  .room-hero small{color:#e6dcff;font-size:12px;font-weight:600}
+  .code{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.35);font-size:12px;font-weight:800;letter-spacing:1px;align-self:flex-start}
+  .status-tag{position:absolute;top:14px;right:14px}
+  .players{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .player{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted)}
+  .player .avatar{width:52px;height:52px;font-size:17px}
+  .live-box{margin-top:18px;padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+  .live-box h4{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .live-box p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .live-box .btn{margin-top:14px}
+  .lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--gold)}
+  .stream-screen{margin-top:12px;height:180px;border-radius:14px;background:linear-gradient(145deg,#1a0b3d,#3b0f8a);display:grid;place-items:center;position:relative;overflow:hidden;color:#fff;font-weight:700}
+  .stream-screen .live-pill{position:absolute;top:10px;left:10px}
+  .stream-screen .viewers{position:absolute;top:10px;right:10px;font-size:12px;background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px}
 
-  /* ---------- Sheet (coin/diamond packs) ---------- */
-  .scrim{
-    position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;opacity:0;visibility:hidden;transition:.25s;
-  }
+  /* Purchase sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;opacity:0;visibility:hidden;transition:.25s}
   .scrim.show{opacity:1;visibility:visible}
-  .sheet{
-    position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--surface);
-    border-radius:22px 22px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px));
-    transform:translateY(100%);transition:transform .3s ease;max-height:80%;overflow-y:auto;border-top:1px solid var(--line);
-  }
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--surface);border-radius:22px 22px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s ease;max-height:80%;overflow-y:auto;border-top:1px solid var(--line)}
   .sheet.show{transform:none}
   .sheet .handle{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
-  .sheet h3{font-size:17px;font-weight:800;margin-bottom:4px}
-  .sheet .sub{margin-bottom:14px}
-  .pack{
-    display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);
-    border:1px solid var(--line);margin-bottom:10px;
-  }
-  .pack .ico{width:40px;height:40px}
-  .pack .ico.coin{background:rgba(245,185,58,.15);color:#f5b93a}
-  .pack .ico.gem{background:rgba(90,200,250,.15);color:#5ac8fa}
+  .sheet h3{font-size:17px;font-weight:800}
+  .pack{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-top:10px}
+  .pack .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+  .pack .ico.coin{background:rgba(250,204,21,.15);color:var(--gold)}
+  .pack .ico.gem{background:rgba(56,189,248,.15);color:var(--gem)}
   .pack .info{flex:1}
   .pack .info b{display:block;font-size:14px}
   .pack .info small{color:var(--muted);font-size:12px}
-  .pack button{
-    border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;
-    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
-  }
+  .pack button{border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
 
-  .toast{
-    position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:70;
-    background:var(--card-2);border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:12px;
-    font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;max-width:88%;text-align:center;box-shadow:var(--shadow);
-  }
+  .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(16px);z-index:80;background:var(--card-2);border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;max-width:88%;text-align:center;box-shadow:var(--shadow)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* ---------- Bottom nav (5 tabs, no shop) ---------- */
-  nav.bottom{
-    position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);
-    background:var(--surface);border-top:1px solid var(--line);
-    padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));
-  }
-  nav.bottom button{
-    background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;
-    font-size:11px;font-weight:600;cursor:pointer;padding:6px 0;transition:color .2s;
-  }
+  /* Bottom nav: Games, Rooms, Chat, Profile (no center Live tab) */
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+  nav.bottom button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 0}
+  nav.bottom button .pill{width:56px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s,color .2s}
   nav.bottom button.active{color:var(--brand-2)}
   nav.bottom button.active .pill{background:rgba(168,85,247,.18)}
-  nav.bottom .pill{width:52px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
+  nav.bottom button.active .pill svg{color:var(--brand-2)}
 </style>
 </head>
 <body>
@@ -231,191 +248,211 @@
 <!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
-    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4"/><circle cx="16" cy="16" r="1.4"/><circle cx="12" cy="12" r="1.4"/></symbol>
-    <symbol id="i-rooms" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-    <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+    <symbol id="i-games" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 10h.01M17.5 12.5h.01"/><path d="M7 6h10a5 5 0 0 1 4.8 6.4l-.8 2.6a2.5 2.5 0 0 1-4.2 1L15.6 15H8.4l-2.2 1.9a2.5 2.5 0 0 1-4.2-1l-.8-2.6A5 5 0 0 1 7 6z"/></symbol>
+    <symbol id="i-rooms" viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
-    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6"/></symbol>
-    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2-4.5-4.4 6.2-.9z"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4"/><circle cx="16" cy="16" r="1.4"/><circle cx="12" cy="12" r="1.4"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M12 7v10M7 12h10"/></symbol>
     <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 6l4.5 6L21 8l-2 11H5z"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2L10 21h4l.6-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></symbol>
+    <symbol id="i-snake" viewBox="0 0 24 24"><path d="M4 20c0-4 4-4 4-8s-4-4-4-8"/><path d="M14 4v16M18 4v16M14 8h4M14 12h4M14 16h4"/></symbol>
+    <symbol id="i-domino" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/><circle cx="8" cy="9" r="1"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="16" cy="15" r="1"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 3 3M16 6h4a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+    <symbol id="i-myroom" viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
   </defs>
 </svg>
 
-<!-- GCLive logo (inline SVG). "G" follows theme color, "L" stays purple. -->
-<svg style="display:none" aria-hidden="true">
-  <symbol id="gc-logo" viewBox="0 0 680 580">
-    <defs>
-      <linearGradient id="gcg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#c084fc"/>
-        <stop offset="1" stop-color="#7c3aed"/>
-      </linearGradient>
-    </defs>
-    <path class="gc-g" fill="var(--logo-g)" d="M490 3 L235 3 A237 237 0 0 0 315 468 L263 385 A143 143 0 0 1 235 97 L435 97 Z"/>
-    <path fill="url(#gcg)" d="M202 203 L315 203 L495 485 L613 485 L670 578 L440 578 Z"/>
-    <path fill="url(#gcg)" d="M390 203 L545 203 L470 328 Z"/>
-  </symbol>
-</svg>
-
-<!-- ===== Loader ===== -->
+<!-- Loader -->
 <div id="loader">
-  <svg class="logo" viewBox="0 0 680 580" aria-label="GCLive logo">
-    <path fill="#ffffff" d="M490 3 L235 3 A237 237 0 0 0 315 468 L263 385 A143 143 0 0 1 235 97 L435 97 Z"/>
-    <path fill="url(#lg)" d="M202 203 L315 203 L495 485 L613 485 L670 578 L440 578 Z"/>
-    <path fill="url(#lg)" d="M390 203 L545 203 L470 328 Z"/>
-    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
-  </svg>
-  <div class="bar"><i id="barFill"></i></div>
-  <div class="tag">Play · Chat · Go Live</div>
+  <div class="wordmark">CG <span>LIVE</span></div>
+  <div class="loader-bar"><i id="barFill"></i></div>
 </div>
 
-<!-- ===== App ===== -->
+<!-- App -->
 <div id="app">
   <header class="top">
-    <div class="brand">
-      <svg viewBox="0 0 680 580" aria-hidden="true">
-        <path class="gc-g" fill="var(--logo-g)" d="M490 3 L235 3 A237 237 0 0 0 315 468 L263 385 A143 143 0 0 1 235 97 L435 97 Z"/>
-        <path fill="url(#hg)" d="M202 203 L315 203 L495 485 L613 485 L670 578 L440 578 Z"/>
-        <path fill="url(#hg)" d="M390 203 L545 203 L470 328 Z"/>
-        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
-      </svg>
-      <div class="word">GC<span>Live</span></div>
-    </div>
-
-    <div class="top-right">
-      <button class="chip coin" onclick="openSheet('coins')" aria-label="Coins">
-        <svg class="i sm dot"><use href="#i-coin"/></svg>
-        <span id="coinVal">1,250</span>
-        <span class="add"><svg class="i"><use href="#i-plus"/></svg></span>
-      </button>
-      <button class="chip gem" onclick="openSheet('gems')" aria-label="Diamonds">
-        <svg class="i sm dot"><use href="#i-gem"/></svg>
-        <span id="gemVal">40</span>
-        <span class="add"><svg class="i"><use href="#i-plus"/></svg></span>
-      </button>
-      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" onclick="toggleTheme()"><svg class="i"><use href="#i-moon"/></svg></button>
-      <button class="icon-btn" aria-label="Notifications" onclick="toast('No new notifications')"><svg class="i"><use href="#i-bell"/></svg></button>
+    <div class="brand">CG <span>LIVE</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" aria-label="Search" onclick="toast('Search coming soon')"><svg class="i sm"><use href="#i-search"/></svg></button>
+      <button class="icon-btn" aria-label="Notifications" onclick="toast('No new notifications')"><svg class="i sm"><use href="#i-bell"/></svg><span class="dot"></span></button>
     </div>
   </header>
 
   <main>
-    <!-- HOME -->
-    <section class="section active" id="sec-home">
-      <div class="hero">
-        <div class="eyebrow">Welcome to GCLive</div>
-        <h1>Play with friends.<br>Go live anytime.</h1>
-        <p>Ludo, private rooms and live chat, all in one place.</p>
-        <button class="btn light" onclick="go('games')"><svg class="i sm"><use href="#i-dice"/></svg> Play now</button>
+    <!-- GAMES (home) -->
+    <section class="section active" id="sec-games">
+      <div class="banner">
+        <div class="ring"></div>
+        <h1>Play Your Favourite Games</h1>
+        <p>Compete · Enjoy · Win</p>
+        <svg class="art" viewBox="0 0 120 120" fill="none">
+          <rect x="22" y="22" width="76" height="76" rx="18" fill="#f8f8ff" stroke="#c4b5fd" stroke-width="2"/>
+          <circle cx="42" cy="42" r="6" fill="#1e1b4b"/><circle cx="78" cy="42" r="6" fill="#1e1b4b"/>
+          <circle cx="60" cy="60" r="6" fill="#1e1b4b"/>
+          <circle cx="42" cy="78" r="6" fill="#1e1b4b"/><circle cx="78" cy="78" r="6" fill="#1e1b4b"/>
+          <path d="M30 14l8 8 8-10 8 10 8-10 8 10 8-8" stroke="#facc15" stroke-width="3" stroke-linejoin="round" fill="#facc15"/>
+        </svg>
       </div>
 
-      <div class="block-title"><h3>Games</h3><a onclick="go('games')">See all</a></div>
-      <div class="grid">
-        <div class="tile" onclick="go('games')">
-          <div class="ico"><svg class="i"><use href="#i-dice"/></svg></div>
-          <h4>Ludo Classic</h4>
-          <p>2 to 4 players, online</p>
-        </div>
-        <div class="tile" onclick="go('rooms')">
-          <div class="ico"><svg class="i"><use href="#i-users"/></svg></div>
-          <h4>Private Room</h4>
-          <p>Invite friends with a code</p>
-        </div>
+      <div class="wallet">
+        <div class="chip coin"><svg class="i sm"><use href="#i-coin"/></svg><div><span id="coinVal">1,250</span><small>Coins</small></div><button class="add" onclick="openSheet('coins')" aria-label="Buy coins"><svg class="i xs"><use href="#i-plus"/></svg></button></div>
+        <div class="chip gem"><svg class="i sm"><use href="#i-gem"/></svg><div><span id="gemVal">40</span><small>Diamonds</small></div><button class="add" onclick="openSheet('gems')" aria-label="Buy diamonds"><svg class="i xs"><use href="#i-plus"/></svg></button></div>
       </div>
 
-      <div class="block-title"><h3>Live now</h3><a onclick="go('live')">See all</a></div>
-      <div class="list" data-live></div>
-    </section>
+      <div class="section-head"><h3>Favourite games</h3><a onclick="go('rooms')">Rooms <svg class="i xs"><use href="#i-chev"/></svg></a></div>
+      <div class="fav-row" id="favRow"></div>
 
-    <!-- GAMES -->
-    <section class="section" id="sec-games">
-      <h2>Games</h2>
-      <p class="sub">Pick a game and start playing</p>
-      <div class="list">
-        <div class="row click" onclick="toast('Ludo Classic coming in the next build')">
-          <div class="avatar"><svg class="i"><use href="#i-dice"/></svg></div>
-          <div class="info"><b>Ludo Classic</b><small>2 to 4 players · Online</small></div>
-          <span class="badge new">NEW</span>
-        </div>
-        <div class="row">
-          <div class="avatar"><svg class="i"><use href="#i-crown"/></svg></div>
-          <div class="info"><b>Ludo Master</b><small>Team mode</small></div>
-          <span class="badge soon">SOON</span>
-        </div>
-      </div>
+      <div class="filters" id="filters"></div>
+      <div class="games" id="gameGrid"></div>
     </section>
 
     <!-- ROOMS -->
     <section class="section" id="sec-rooms">
-      <h2>Rooms</h2>
-      <p class="sub">Create a room or join one with a code</p>
-      <div class="stack">
-        <button class="btn brand block" onclick="createRoom()"><svg class="i sm"><use href="#i-plus"/></svg> Create room</button>
-        <div class="block-title" style="margin:10px 0 0"><h3>Join with code</h3></div>
-        <input class="input" id="roomCode" maxlength="6" placeholder="Enter room code" autocomplete="off">
-        <button class="btn ghost block" onclick="joinRoom()">Join room</button>
+      <div class="banner banner-rooms">
+        <div class="ring"></div>
+        <h1>Join or Create<br>Gaming Rooms</h1>
+        <p>Play Together · Have Fun</p>
       </div>
-      <div id="roomInfo"></div>
+
+      <div class="room-actions">
+        <button class="btn primary" onclick="createRoom()"><svg class="i sm"><use href="#i-plus"/></svg> Create Room</button>
+        <button class="btn ghost" onclick="toggleJoin()"><svg class="i sm"><use href="#i-link"/></svg> Join Room</button>
+      </div>
+      <div class="join-form" id="joinForm">
+        <input class="input" id="roomCode" maxlength="6" placeholder="Enter room code" autocomplete="off">
+        <button class="input-btn" onclick="joinByCode()">Join</button>
+      </div>
+
+      <div class="section-head"><h3>Popular rooms</h3><a onclick="toast('All rooms coming soon')">View all <svg class="i xs"><use href="#i-chev"/></svg></a></div>
+      <div id="roomList"></div>
+
+      <div class="section-head"><h3>Quick access</h3></div>
+      <div class="quick">
+        <button onclick="toast('My Rooms coming soon')"><svg class="i"><use href="#i-myroom"/></svg>My Rooms</button>
+        <button onclick="toast('Friends Rooms coming soon')"><svg class="i"><use href="#i-friends"/></svg>Friends</button>
+        <button onclick="toast('Tournament coming soon')"><svg class="i"><use href="#i-trophy"/></svg>Tournament</button>
+        <button onclick="toast('Voice Rooms coming soon')"><svg class="i"><use href="#i-mic"/></svg>Voice</button>
+      </div>
     </section>
 
-    <!-- LIVE -->
-    <section class="section" id="sec-live">
-      <h2>Live</h2>
-      <p class="sub">Live streams and rooms</p>
-      <div class="list" data-live></div>
+    <!-- CHAT -->
+    <section class="section" id="sec-chat">
+      <h2>Chat</h2>
+      <p class="sub">Messages from your friends and rooms</p>
+      <div id="threadList" style="margin-top:14px"></div>
+      <div class="chat-view" id="chatView">
+        <div class="chat-head">
+          <button class="back" onclick="closeChat()"><svg class="i sm"><use href="#i-back"/></svg></button>
+          <div class="avatar" id="chatAvatar" style="width:38px;height:38px;font-size:14px"></div>
+          <div style="flex:1"><b id="chatName" style="font-size:15px;font-weight:800"></b><div class="sub" style="margin:0">Online</div></div>
+        </div>
+        <div class="bubbles" id="bubbles"></div>
+        <div class="composer">
+          <input class="input" id="msgInput" placeholder="Type a message" autocomplete="off">
+          <button class="send" onclick="sendMsg()" aria-label="Send"><svg class="i sm"><use href="#i-send"/></svg></button>
+        </div>
+      </div>
     </section>
 
     <!-- PROFILE -->
     <section class="section" id="sec-profile">
-      <div class="profile-head">
-        <div class="avatar" id="pAvatar">G</div>
-        <div>
-          <h2 id="pName" style="margin-bottom:2px">Guest Player</h2>
-          <p class="sub" style="margin:0">ID: <span id="pId">-</span></p>
+      <h2>Profile</h2>
+      <div class="profile-card" style="margin-top:14px">
+        <div class="avatar">G</div>
+        <div style="flex:1">
+          <b id="pName">Guest Player</b>
+          <small>ID: <span id="pId">-</span></small>
         </div>
+        <button class="icon-btn" aria-label="Edit name" onclick="editName()"><svg class="i sm"><use href="#i-edit"/></svg></button>
       </div>
+
+      <div class="follow">
+        <div class="follow-top"><b id="fCount">1,240</b><small>of 5,000 followers to go live</small></div>
+        <div class="progress"><i id="fBar"></i></div>
+        <p id="fText"></p>
+      </div>
+
       <div class="stat-row">
         <div class="stat"><b>0</b><small>Games</small></div>
         <div class="stat"><b>0</b><small>Wins</small></div>
         <div class="stat"><b>0</b><small>Friends</small></div>
       </div>
-      <div class="block-title"><h3>Settings</h3></div>
-      <div class="list">
-        <div class="row click" onclick="toggleTheme()">
-          <div class="avatar" style="background:var(--card-2);color:var(--text)"><svg class="i"><use href="#i-sun"/></svg></div>
-          <div class="info"><b>Appearance</b><small id="themeLabel">Dark</small></div>
-          <svg class="i sm" style="color:var(--muted)"><use href="#i-arrow"/></svg>
-        </div>
-        <div class="row click" onclick="toast('Name change coming soon')">
-          <div class="avatar" style="background:var(--card-2);color:var(--text)"><svg class="i"><use href="#i-settings"/></svg></div>
-          <div class="info"><b>Edit name</b><small>Change your display name</small></div>
-          <svg class="i sm" style="color:var(--muted)"><use href="#i-arrow"/></svg>
-        </div>
-      </div>
+
+      <div class="section-head"><h3>Settings</h3></div>
+      <button class="setting" onclick="toggleTheme()">
+        <span class="ico"><svg class="i sm" id="themeIcon"><use href="#i-moon"/></svg></span>
+        <b>Appearance</b><small id="themeLabel" style="color:var(--muted)">Dark</small>
+      </button>
+      <button class="setting" onclick="toast('Notifications settings coming soon')">
+        <span class="ico"><svg class="i sm"><use href="#i-bell"/></svg></span>
+        <b>Notifications</b><svg class="i sm chev"><use href="#i-chev"/></svg>
+      </button>
+      <button class="setting" onclick="toast('Help center coming soon')">
+        <span class="ico"><svg class="i sm"><use href="#i-friends"/></svg></span>
+        <b>Help & Support</b><svg class="i sm chev"><use href="#i-chev"/></svg>
+      </button>
     </section>
   </main>
 
   <nav class="bottom">
-    <button class="active" data-go="home"><span class="pill"><svg class="i"><use href="#i-home"/></svg></span>Home</button>
-    <button data-go="games"><span class="pill"><svg class="i"><use href="#i-dice"/></svg></span>Games</button>
-    <button data-go="rooms"><span class="pill"><svg class="i"><use href="#i-rooms"/></svg></span>Rooms</button>
-    <button data-go="live"><span class="pill"><svg class="i"><use href="#i-live"/></svg></span>Live</button>
-    <button data-go="profile"><span class="pill"><svg class="i"><use href="#i-user"/></svg></span>Profile</button>
+    <button class="active" data-go="games"><span class="pill"><svg class="i sm"><use href="#i-games"/></svg></span>Games</button>
+    <button data-go="rooms"><span class="pill"><svg class="i sm"><use href="#i-rooms"/></svg></span>Rooms</button>
+    <button data-go="chat"><span class="pill"><svg class="i sm"><use href="#i-chat"/></svg></span>Chat</button>
+    <button data-go="profile"><span class="pill"><svg class="i sm"><use href="#i-user"/></svg></span>Profile</button>
   </nav>
 
-  <!-- Coin / diamond purchase sheet -->
+  <!-- Room view (full screen) -->
+  <div class="overlay" id="roomView">
+    <div class="ov-head">
+      <button class="back" onclick="closeRoom()"><svg class="i sm"><use href="#i-back"/></svg></button>
+      <h3 id="rvTitle">Room</h3>
+    </div>
+    <div class="ov-body">
+      <div class="room-hero" id="rvHero">
+        <span class="status-tag" id="rvStatus"></span>
+        <h2 id="rvName"></h2>
+        <small id="rvGame"></small>
+        <span class="code" id="rvCode"></span>
+      </div>
+
+      <div class="section-head" style="margin-top:20px"><h3>Players</h3><small id="rvCount" style="color:var(--muted)"></small></div>
+      <div class="players" id="rvPlayers"></div>
+
+      <div class="stack" style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
+        <button class="btn primary block" onclick="toast('Game starting soon')"><svg class="i sm"><use href="#i-dice"/></svg> Start Game</button>
+      </div>
+
+      <div class="live-box">
+        <h4><svg class="i sm" style="color:var(--danger)"><use href="#i-live"/></svg> Go Live from this room</h4>
+        <p id="liveText"></p>
+        <div id="liveArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase sheet -->
   <div class="scrim" id="scrim" onclick="closeSheet()"></div>
   <div class="sheet" id="sheet">
     <div class="handle"></div>
     <h3 id="sheetTitle">Buy coins</h3>
-    <p class="sub">Your balance updates after purchase</p>
     <div id="sheetList"></div>
   </div>
 
@@ -424,47 +461,76 @@
 
 <script>
 /* ---------- Config ---------- */
-const APP = { name: "GCLive", version: "0.2.0" };
-const state = { coins: 1250, gems: 40 };
+const LIVE_MIN_FOLLOWERS = 5000;   // yahan se condition badlein
 
-const PACKS = {
-  coins: [
-    { amount: 1000,  price: "$0.99", icon: "coin" },
-    { amount: 5000,  price: "$4.99", icon: "coin" },
-    { amount: 12000, price: "$9.99", icon: "coin" }
-  ],
-  gems: [
-    { amount: 50,   price: "$0.99", icon: "gem" },
-    { amount: 300,  price: "$4.99", icon: "gem" },
-    { amount: 700,  price: "$9.99", icon: "gem" }
-  ]
+const state = {
+  coins: 1250, gems: 40, followers: 1240,
+  favs: ["ludo", "carrom"], filter: "all",
+  liveRoom: null, theme: "dark", chatWith: null
 };
 
-/* ---------- Theme (dark / light) ---------- */
-function initTheme(){
-  const saved = localStorage.getItem("gc-theme");
-  const sys = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  applyTheme(saved || sys);
+const GAMES = [
+  { id:"ludo",   name:"Ludo",            cat:"board",  icon:"i-dice",   cls:"g-ludo" },
+  { id:"carrom", name:"Carrom",          cat:"board",  icon:"i-board",  cls:"g-carrom" },
+  { id:"chess",  name:"Chess",           cat:"board",  icon:"i-crown",  cls:"g-chess" },
+  { id:"dice",   name:"Dice Battle",     cat:"arcade", icon:"i-dice",   cls:"g-dice" },
+  { id:"snakes", name:"Snakes & Ladders",cat:"board",  icon:"i-snake",  cls:"g-snakes" },
+  { id:"domino", name:"Dominoes",        cat:"card",   icon:"i-domino", cls:"g-domino" }
+];
+const FILTERS = [
+  { id:"all", label:"All Games", icon:"i-games" },
+  { id:"board", label:"Board", icon:"i-board" },
+  { id:"card", label:"Card", icon:"i-domino" },
+  { id:"arcade", label:"Arcade", icon:"i-dice" }
+];
+
+let ROOMS = [
+  { id:1, name:"Ludo Fun Room",    game:"ludo",   cur:12, max:20, code:"LFR921", host:"Rayan",  live:false, players:["Rayan","Josh","Aarohi","Neha"] },
+  { id:2, name:"Carrom Paradise",  game:"carrom", cur:8,  max:16, code:"CRP442", host:"Josh",   live:true,  players:["Josh","Riya","Dev","Sana"] },
+  { id:3, name:"Chess Club",       game:"chess",  cur:6,  max:10, code:"CHS810", host:"Aarohi", live:false, players:["Aarohi","Karan","Meera","Ali"] },
+  { id:4, name:"Dice Battle Zone", game:"dice",   cur:10, max:20, code:"DBZ707", host:"Kabir",  live:false, players:["Kabir","Tara","Ishan","Zoya"] }
+];
+const GAME_CLS = Object.fromEntries(GAMES.map(g => [g.id, g.cls]));
+const GAME_NAME = Object.fromEntries(GAMES.map(g => [g.id, g.name]));
+
+const CHATS = [
+  { name:"Rayan",  last:"Room aa jao, Ludo khelte hain", time:"2m", online:true },
+  { name:"Josh",   last:"Stream ka time kya hai?",        time:"18m", online:true },
+  { name:"Aarohi", last:"Thanks for the invite!",         time:"1h", online:false },
+  { name:"Dev",    last:"Carrom wali room join kar lo",   time:"3h", online:false }
+];
+let chatMsgs = {};
+
+/* ---------- Helpers ---------- */
+const fmt = n => n.toLocaleString("en-US");
+const initials = s => s.trim()[0].toUpperCase();
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
 }
+
+/* ---------- Theme ---------- */
 function applyTheme(t){
+  state.theme = t;
   document.documentElement.setAttribute("data-theme", t);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#0a0716" : "#f4f1fb");
   document.getElementById("themeLabel").textContent = t === "dark" ? "Dark" : "Light";
-  document.getElementById("themeBtn").innerHTML =
-    `<svg class="i"><use href="#i-${t === "dark" ? "moon" : "sun"}"/></svg>`;
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#0a0a12" : "#f5f4fa");
+  document.getElementById("themeIcon").firstElementChild.setAttribute("href", t === "dark" ? "#i-moon" : "#i-sun");
+  try { localStorage.setItem("cg-theme", t); } catch(e){}
 }
-function toggleTheme(){
-  const cur = document.documentElement.getAttribute("data-theme");
-  const next = cur === "dark" ? "light" : "dark";
-  try { localStorage.setItem("gc-theme", next); } catch(e){}
-  applyTheme(next);
-}
+function toggleTheme(){ applyTheme(state.theme === "dark" ? "light" : "dark"); }
 
 /* ---------- Loader ---------- */
 window.addEventListener("DOMContentLoaded", () => {
-  initTheme();
-  const fill = document.getElementById("barFill");
-  requestAnimationFrame(() => fill.style.width = "100%");
+  let saved = null;
+  try { saved = localStorage.getItem("cg-theme"); } catch(e){}
+  if(!saved) saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  applyTheme(saved);
+  try { const f = JSON.parse(localStorage.getItem("cg-favs")); if(Array.isArray(f)) state.favs = f; } catch(e){}
+
+  requestAnimationFrame(() => document.getElementById("barFill").style.width = "100%");
   setTimeout(() => {
     document.getElementById("loader").classList.add("hide");
     document.getElementById("app").classList.add("show");
@@ -473,95 +539,235 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 function initApp(){
-  renderLive();
-  const id = "GC" + Math.floor(100000 + Math.random() * 900000);
-  document.getElementById("pId").textContent = id;
-  updateBalances();
-}
-
-/* ---------- Balances ---------- */
-function updateBalances(){
-  document.getElementById("coinVal").textContent = state.coins.toLocaleString("en-US");
-  document.getElementById("gemVal").textContent = state.gems.toLocaleString("en-US");
+  document.getElementById("pId").textContent = "CG" + Math.floor(100000 + Math.random() * 900000);
+  renderFavs(); renderFilters(); renderGames(); renderRooms(); renderChats(); renderBalances(); renderFollowers();
 }
 
 /* ---------- Navigation ---------- */
 function go(name){
   const sec = document.getElementById("sec-" + name);
   if(!sec) return;
+  closeChat();
   document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
   sec.classList.add("active");
-  document.querySelectorAll("nav.bottom button").forEach(b =>
-    b.classList.toggle("active", b.dataset.go === name));
+  document.querySelectorAll("nav.bottom button").forEach(b => b.classList.toggle("active", b.dataset.go === name));
   document.querySelector("main").scrollTop = 0;
 }
-document.querySelectorAll("nav.bottom button").forEach(b =>
-  b.addEventListener("click", () => go(b.dataset.go)));
+document.querySelectorAll("nav.bottom button").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
 
-/* ---------- Live list (demo data, server se baad mein aayega) ---------- */
-const LIVE = [
-  { name: "Rayan",  game: "Ludo Classic", viewers: 1243 },
-  { name: "Josh",   game: "Ludo Master",  viewers: 512 },
-  { name: "Aarohi", game: "Chat Room",    viewers: 88 }
-];
-function renderLive(){
-  const html = LIVE.map(s => `
-    <div class="row click" onclick="toast('Opening ${s.name}\\'s stream')">
-      <div class="avatar">${s.name[0]}</div>
-      <div class="info"><b>${s.name}</b><small>${s.game}</small></div>
-      <div class="meta"><span class="badge"><span class="live-dot" style="background:#fff"></span>LIVE</span><br>${s.viewers.toLocaleString("en-US")} watching</div>
-    </div>`).join("");
-  document.querySelectorAll("[data-live]").forEach(el => el.innerHTML = html);
+/* ---------- Balances ---------- */
+function renderBalances(){
+  document.getElementById("coinVal").textContent = fmt(state.coins);
+  document.getElementById("gemVal").textContent = fmt(state.gems);
 }
 
-/* ---------- Rooms (local demo, baad mein backend se) ---------- */
-function randomCode(){
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let c = "";
-  for(let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
-  return c;
+/* ---------- Favourites ---------- */
+function saveFavs(){ try { localStorage.setItem("cg-favs", JSON.stringify(state.favs)); } catch(e){} }
+function toggleFav(id, e){
+  if(e) e.stopPropagation();
+  state.favs = state.favs.includes(id) ? state.favs.filter(x => x !== id) : [...state.favs, id];
+  saveFavs(); renderFavs(); renderGames();
+  toast(state.favs.includes(id) ? "Added to favourites" : "Removed from favourites");
+}
+function renderFavs(){
+  const list = GAMES.filter(g => state.favs.includes(g.id));
+  document.getElementById("favRow").innerHTML = list.length
+    ? list.map(g => `
+      <div class="fav" onclick="openGame('${g.id}')">
+        <div class="ring"><div><svg class="i" style="width:26px;height:26px;color:var(--accent)"><use href="#${g.icon}"/></svg></div></div>
+        <span>${esc(g.name)}</span>
+      </div>`).join("")
+    : `<p class="sub">Star a game below to add it here.</p>`;
+}
+
+/* ---------- Games ---------- */
+function renderFilters(){
+  document.getElementById("filters").innerHTML = FILTERS.map(f => `
+    <button class="filter ${state.filter === f.id ? "active" : ""}" onclick="setFilter('${f.id}')">
+      <svg class="i xs"><use href="#${f.icon}"/></svg>${f.label}
+    </button>`).join("");
+}
+function setFilter(id){ state.filter = id; renderFilters(); renderGames(); }
+function renderGames(){
+  const list = GAMES.filter(g => state.filter === "all" || g.cat === state.filter);
+  document.getElementById("gameGrid").innerHTML = list.map(g => `
+    <div class="game ${g.cls}" onclick="openGame('${g.id}')">
+      <button class="star ${state.favs.includes(g.id) ? "on" : ""}" onclick="toggleFav('${g.id}', event)" aria-label="Favourite">
+        <svg class="i" style="fill:${state.favs.includes(g.id) ? "currentColor" : "none"}"><use href="#i-star"/></svg>
+      </button>
+      <div class="art"><svg class="i"><use href="#${g.icon}"/></svg></div>
+      <div>
+        <h4>${esc(g.name)}</h4>
+        <button class="play" onclick="event.stopPropagation();openGame('${g.id}')">Play Now</button>
+      </div>
+    </div>`).join("");
+}
+function openGame(id){
+  // Game par click karne se uske rooms dikhte hain
+  go("rooms");
+  toast("Showing " + GAME_NAME[id] + " rooms");
+  renderRooms(id);
+}
+
+/* ---------- Rooms ---------- */
+function toggleJoin(){ document.getElementById("joinForm").classList.toggle("show"); }
+function renderRooms(gameFilter){
+  const list = gameFilter ? ROOMS.filter(r => r.game === gameFilter) : ROOMS;
+  document.getElementById("roomList").innerHTML = list.length ? list.map(r => `
+    <div class="room-card" onclick="openRoom(${r.id})">
+      <div class="room-thumb ${GAME_CLS[r.game]}"><svg class="i"><use href="#${GAMES.find(g => g.id === r.game).icon}"/></svg></div>
+      <div class="room-info">
+        <b>${esc(r.name)}</b>
+        <small>${r.live ? '<span class="live-pill"><i></i>LIVE</span>' : '<span class="green"></span>'} ${r.cur}/${r.max} players</small>
+      </div>
+      <button class="join-btn" onclick="event.stopPropagation();openRoom(${r.id})">Join</button>
+    </div>`).join("") : `<p class="sub">No rooms for this game yet. Create one!</p>`;
 }
 function createRoom(){
   const code = randomCode();
-  document.getElementById("roomInfo").innerHTML = `
-    <div class="code-box">
-      <div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Room code</div>
-        <b>${code}</b>
-      </div>
-      <button class="btn ghost" onclick="copyCode('${code}')">Copy</button>
-    </div>`;
+  const r = { id: Date.now(), name: "My Room", game: "ludo", cur: 1, max: 10, code, host: "You", live: false, players: ["You"] };
+  ROOMS.unshift(r);
+  renderRooms();
+  openRoom(r.id);
   toast("Room created: " + code);
 }
-function joinRoom(){
+function randomCode(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let c = ""; for(let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
+  return c;
+}
+function joinByCode(){
   const code = document.getElementById("roomCode").value.trim().toUpperCase();
   if(code.length < 4){ toast("Enter a valid room code"); return; }
-  document.getElementById("roomInfo").innerHTML = `
-    <div class="code-box">
-      <div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Joining</div>
-        <b>${code}</b>
-      </div>
-    </div>`;
-  toast("Joining room (demo)");
-}
-function copyCode(code){
-  try { navigator.clipboard.writeText(code); } catch(e){}
-  toast("Code copied");
+  const r = ROOMS.find(x => x.code === code);
+  if(r){ openRoom(r.id); document.getElementById("roomCode").value = ""; }
+  else toast("Room not found");
 }
 
+/* ---------- Room view ---------- */
+function openRoom(id){
+  const r = ROOMS.find(x => x.id === id);
+  if(!r) return;
+  state.liveRoom = r;
+  document.getElementById("rvTitle").textContent = r.name;
+  document.getElementById("rvName").textContent = r.name;
+  document.getElementById("rvGame").textContent = GAME_NAME[r.game] + " · Host: " + r.host;
+  document.getElementById("rvCode").innerHTML = "Code " + r.code;
+  document.getElementById("rvHero").className = "room-hero " + GAME_CLS[r.game];
+  document.getElementById("rvCount").textContent = r.cur + "/" + r.max;
+  document.getElementById("rvPlayers").innerHTML = r.players.map(p => `
+    <div class="player"><div class="avatar">${esc(initials(p))}</div>${esc(p)}</div>`).join("");
+  renderLiveArea();
+  document.getElementById("roomView").classList.add("show");
+}
+function closeRoom(){ document.getElementById("roomView").classList.remove("show"); state.liveRoom = null; }
+
+function renderLiveArea(){
+  const r = state.liveRoom;
+  const eligible = state.followers >= LIVE_MIN_FOLLOWERS;
+  document.getElementById("rvStatus").innerHTML = r.live ? '<span class="live-pill"><i></i>LIVE</span>' : "";
+  if(r.live){
+    document.getElementById("liveText").textContent = "You are live. Viewers can join this room and watch.";
+    document.getElementById("liveArea").innerHTML = `
+      <div class="stream-screen">
+        <span class="live-pill"><i></i>LIVE</span>
+        <span class="viewers">${fmt(state.followers)} watching</span>
+        <span>${esc(r.name)}</span>
+      </div>
+      <button class="btn ghost block" style="margin-top:12px" onclick="endLive()">End Live</button>`;
+  } else if(eligible){
+    document.getElementById("liveText").textContent = "You can go live from this room now.";
+    document.getElementById("liveArea").innerHTML = `
+      <button class="btn primary block" onclick="startLive()"><svg class="i sm"><use href="#i-live"/></svg> Go Live</button>`;
+  } else {
+    const need = LIVE_MIN_FOLLOWERS - state.followers;
+    document.getElementById("liveText").innerHTML = `
+      <span class="lock"><svg class="i xs"><use href="#i-lock"/></svg> Locked</span><br>
+      Live karne ke liye ${fmt(LIVE_MIN_FOLLOWERS)} followers chahiye. Aapke paas ${fmt(state.followers)} hain, ${fmt(need)} aur chahiye.`;
+    document.getElementById("liveArea").innerHTML = `
+      <button class="btn ghost block" disabled><svg class="i sm"><use href="#i-lock"/></svg> Go Live (${fmt(LIVE_MIN_FOLLOWERS)} followers needed)</button>`;
+  }
+}
+function startLive(){
+  if(state.followers < LIVE_MIN_FOLLOWERS){ toast("Need " + fmt(LIVE_MIN_FOLLOWERS) + " followers to go live"); return; }
+  state.liveRoom.live = true;
+  renderLiveArea(); renderRooms();
+  toast("You are live");
+}
+function endLive(){
+  state.liveRoom.live = false;
+  renderLiveArea(); renderRooms();
+  toast("Live ended");
+}
+
+/* ---------- Followers (profile) ---------- */
+function renderFollowers(){
+  const pct = Math.min(100, Math.round(state.followers / LIVE_MIN_FOLLOWERS * 100));
+  document.getElementById("fCount").textContent = fmt(state.followers);
+  document.getElementById("fBar").style.width = pct + "%";
+  document.getElementById("fText").textContent = state.followers >= LIVE_MIN_FOLLOWERS
+    ? "Live access unlocked. Room se live jaa sakte hain."
+    : "Room ke andar Go Live tab khulega jab aapke " + fmt(LIVE_MIN_FOLLOWERS) + " followers poore honge.";
+}
+function editName(){ toast("Name change coming soon"); }
+
+/* ---------- Chat ---------- */
+function renderChats(){
+  document.getElementById("threadList").innerHTML = CHATS.map(c => `
+    <div class="thread" onclick="openChat('${c.name}')">
+      <div class="avatar">${initials(c.name)}${c.online ? '<span class="on"></span>' : ""}</div>
+      <div class="info"><b>${esc(c.name)}</b><small>${esc(c.last)}</small></div>
+      <span class="time">${c.time}</span>
+    </div>`).join("");
+}
+function openChat(name){
+  state.chatWith = name;
+  if(!chatMsgs[name]) chatMsgs[name] = [{ me:false, text:"Hi! Kaise ho?" }];
+  document.getElementById("chatName").textContent = name;
+  document.getElementById("chatAvatar").textContent = initials(name);
+  document.getElementById("threadList").style.display = "none";
+  document.querySelector("#sec-chat > h2").style.display = "none";
+  document.querySelector("#sec-chat > .sub").style.display = "none";
+  document.getElementById("chatView").classList.add("show");
+  renderBubbles();
+}
+function closeChat(){
+  if(!state.chatWith) return;
+  state.chatWith = null;
+  document.getElementById("chatView").classList.remove("show");
+  document.getElementById("threadList").style.display = "";
+  document.querySelector("#sec-chat > h2").style.display = "";
+  document.querySelector("#sec-chat > .sub").style.display = "";
+}
+function renderBubbles(){
+  const box = document.getElementById("bubbles");
+  box.innerHTML = (chatMsgs[state.chatWith] || []).map(m =>
+    `<div class="bubble ${m.me ? "out" : "in"}">${esc(m.text)}</div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function sendMsg(){
+  const input = document.getElementById("msgInput");
+  const text = input.value.trim();
+  if(!text || !state.chatWith) return;
+  chatMsgs[state.chatWith].push({ me:true, text });
+  input.value = "";
+  renderBubbles();
+}
+document.getElementById("msgInput").addEventListener("keydown", e => { if(e.key === "Enter") sendMsg(); });
+
 /* ---------- Purchase sheet ---------- */
+const PACKS = {
+  coins: [ { amount:1000, price:"$0.99" }, { amount:5000, price:"$4.99" }, { amount:12000, price:"$9.99" } ],
+  gems:  [ { amount:50,   price:"$0.99" }, { amount:300,  price:"$4.99" }, { amount:700,   price:"$9.99" } ]
+};
 function openSheet(type){
   const isCoin = type === "coins";
-  document.getElementById("sheetTitle").textContent = isCoin ? "Buy coins" : "Buy diamonds";
+  document.getElementById("sheetTitle").textContent = isCoin ? "Buy Coins" : "Buy Diamonds";
   document.getElementById("sheetList").innerHTML = PACKS[type].map(p => `
     <div class="pack">
-      <div class="ico ${p.icon}"><svg class="i"><use href="#i-${p.icon === "coin" ? "coin" : "gem"}"/></svg></div>
-      <div class="info">
-        <b>${p.amount.toLocaleString("en-US")} ${isCoin ? "Coins" : "Diamonds"}</b>
-        <small>One-time purchase</small>
-      </div>
-      <button onclick="buy('${type}', ${p.amount}, '${p.price}')">${p.price}</button>
+      <div class="ico ${isCoin ? "coin" : "gem"}"><svg class="i sm"><use href="#${isCoin ? "i-coin" : "i-gem"}"/></svg></div>
+      <div class="info"><b>${fmt(p.amount)} ${isCoin ? "Coins" : "Diamonds"}</b><small>One-time purchase</small></div>
+      <button onclick="buy('${type}', ${p.amount})">${p.price}</button>
     </div>`).join("");
   document.getElementById("scrim").classList.add("show");
   document.getElementById("sheet").classList.add("show");
@@ -570,22 +776,11 @@ function closeSheet(){
   document.getElementById("scrim").classList.remove("show");
   document.getElementById("sheet").classList.remove("show");
 }
-function buy(type, amount, price){
-  // Demo: real payment baad mein Play Store / App Store billing se jodenge
+function buy(type, amount){
+  // Demo: asli payment Play Store / App Store billing se jodenge
   if(type === "coins") state.coins += amount; else state.gems += amount;
-  updateBalances();
-  closeSheet();
-  toast("Demo: +" + amount.toLocaleString("en-US") + " added");
-}
-
-/* ---------- Toast ---------- */
-let toastTimer;
-function toast(msg){
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  renderBalances(); closeSheet();
+  toast("Demo: +" + fmt(amount) + " added");
 }
 </script>
 </body>
